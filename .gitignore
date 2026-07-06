@@ -1,9 +1,5 @@
-# =========================
 # Python
-# =========================
 __pycache__/
-*.py[cod]
-*$py.class
 
 # Virtual Environment
 .venv/
@@ -18,39 +14,15 @@ ENV/
 .vscode/
 .idea/
 
-# Jupyter
-.ipynb_checkpoints/
-
-# OS
-.DS_Store
-Thumbs.db
-
-# Python cache
-.pytest_cache/
-.mypy_cache/
-
-# Build
-build/
-dist/
-*.egg-info/
-
 # Logs
 *.log
 
-# SQLite
-*.sqlite3
+# Data
+data/*.csv
 
-# Temporary files
-*.tmp
+# Cache
+.pytest_cache/
+.mypy_cache/
 
-# Model cache (optional)
-cache/
-
-# Large generated files (optional)
-*.json
-
-# Uncomment if you DON'T want to upload models
-# models/*.pkl
-
-# Ignore dataset
-data/
+# models
+models/*.pkl
