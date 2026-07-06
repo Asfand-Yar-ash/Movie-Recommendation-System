@@ -1,63 +1,62 @@
+# 🎬 CineMatch AI
+
 <div align="center">
 
-# 🎬 Movie Recommendation System
+**An AI-Powered Movie Recommendation System built using Machine Learning and Flask**
 
-### An AI-Powered Movie Recommendation System using Machine Learning and Flask
+*Discover personalized movie recommendations using Collaborative Filtering (SVD) trained on the MovieLens Latest Small Dataset.*
 
-[![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python)](https://www.python.org/)
-[![Flask](https://img.shields.io/badge/Flask-Web%20Framework-black?logo=flask)](https://flask.palletsprojects.com/)
-[![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-Machine%20Learning-orange?logo=scikitlearn)](https://scikit-learn.org/)
-[![Bootstrap](https://img.shields.io/badge/Bootstrap-5-purple?logo=bootstrap)](https://getbootstrap.com/)
-[![Pandas](https://img.shields.io/badge/Pandas-Data%20Analysis-blue?logo=pandas)](https://pandas.pydata.org/)
-
-A complete end-to-end Movie Recommendation System built as part of my AI Engineering Internship. The project follows the complete Machine Learning workflow—from data exploration and preprocessing to model training, evaluation, and deployment through a modern Flask web application.
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-3.0.3-000000?style=for-the-badge&logo=flask)
+![Machine Learning](https://img.shields.io/badge/Machine-Learning-blue?style=for-the-badge)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-5-7952B3?style=for-the-badge&logo=bootstrap)
+![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
 </div>
 
 ---
 
-# 📖 Project Overview
+## 📖 Overview
 
-Recommendation systems have become an essential part of modern streaming platforms such as **Netflix, Amazon Prime Video, Disney+, Spotify, and YouTube**.
+CineMatch AI is a **Movie Recommendation System** developed as an internship project to demonstrate the complete Machine Learning workflow—from data exploration and preprocessing to model development and deployment.
 
-The objective of this project is to build an intelligent Movie Recommendation System capable of suggesting movies based on user preferences using Machine Learning techniques.
+The system analyzes user rating behavior from the **MovieLens Latest Small Dataset** and generates personalized movie recommendations using **Collaborative Filtering (SVD)**.
 
-The project includes:
-
-- Exploratory Data Analysis (EDA)
-- Data Cleaning & Preprocessing
-- Multiple Recommendation Algorithms
-- Model Evaluation & Comparison
-- Model Deployment using Flask
-- Modern Responsive User Interface
+The project also includes a modern Flask web application that allows users to interact with the trained recommendation model through an intuitive interface.
 
 ---
 
-# ✨ Features
+## ✨ Features
 
-## Machine Learning
-
-- 📊 Exploratory Data Analysis
-- 🧹 Data Cleaning & Preprocessing
-- ⭐ Popularity-Based Recommendation
-- 🎯 Content-Based Recommendation
-- 🤝 Collaborative Filtering
-- 🧠 SVD Matrix Factorization
-- 📈 Model Evaluation using RMSE & MAE
-- 💾 Trained Model Serialization using Joblib
+- 🎬 Personalized movie recommendations
+- 🤖 Collaborative Filtering using SVD
+- 📊 Popularity-Based Recommendation
+- 🎭 Content-Based Recommendation
+- 📈 Model comparison using RMSE and MAE
+- 🌐 Flask web application
+- 🎨 Modern responsive UI
+- 📂 Clean project structure
+- ⚡ Fast recommendation generation
 
 ---
 
-## Web Application
+# 📊 Dataset
 
-- 🌙 Modern Dark Theme
-- 📱 Responsive Bootstrap 5 Design
-- 🎬 Personalized Movie Recommendations
-- 👤 User ID Based Recommendations
-- 📊 Dataset Statistics Dashboard
-- 📖 About Project Page
-- 🎨 Interactive Movie Cards
-- 🔄 New Recommendation Search
+This project uses the **MovieLens Latest Small Dataset**.
+
+| Feature | Value |
+|----------|------:|
+| Movies | 9,742 |
+| Ratings | 100,836 |
+| Users | 610 |
+| Genres | 20 |
+
+Dataset Files
+
+- movies.csv
+- ratings.csv
+- tags.csv
+- links.csv
 
 ---
 
@@ -67,7 +66,7 @@ The project includes:
 MovieLens Dataset
         │
         ▼
-Data Exploration
+Exploratory Data Analysis (EDA)
         │
         ▼
 Data Cleaning
@@ -85,13 +84,10 @@ Content-Based Filtering
 Collaborative Filtering
         │
         ▼
-Model Comparison
+Model Evaluation
         │
         ▼
-Best Model Selection (SVD)
-        │
-        ▼
-Save Trained Model
+Best Model (SVD)
         │
         ▼
 Flask Web Application
@@ -99,146 +95,70 @@ Flask Web Application
 
 ---
 
-# 📂 Dataset
+# 📈 Models Implemented
 
-This project uses the **MovieLens Latest Small Dataset**.
-
-Dataset Statistics
-
-| Category | Count |
-|----------|-------:|
-| Movies | 9,742 |
-| Ratings | 100,836 |
-| Users | 610 |
-| Tags | 3,683 |
-
-Dataset contains:
-
-- Movie Titles
-- Genres
-- User Ratings
-- Movie Tags
-- IMDb IDs
-- TMDb IDs
+| Model | Purpose |
+|--------|---------|
+| Popularity-Based | Baseline recommendation |
+| Content-Based Filtering | Recommend similar movies using movie metadata |
+| KNN Basic | Collaborative Filtering |
+| KNN With Means | Improved Collaborative Filtering |
+| SVD | Final selected model |
+| NMF | Matrix Factorization |
 
 ---
 
-# 🤖 Recommendation Algorithms
+# 📉 Evaluation
 
-## 1️⃣ Popularity-Based Recommendation
-
-Recommends highly rated and frequently rated movies.
-
-**Advantages**
-
-- Simple
-- Fast
-- Good baseline
-
----
-
-## 2️⃣ Content-Based Filtering
-
-Recommends movies based on movie features such as genres.
-
-Uses:
-
-- TF-IDF Vectorization
-- Cosine Similarity
-
----
-
-## 3️⃣ Collaborative Filtering
-
-Learns user preferences from historical ratings.
-
-Models evaluated:
-
-- KNN Basic
-- KNN With Means
-- SVD
-- NMF
-
----
-
-## 🏆 Final Model
-
-After comparing multiple algorithms, **SVD (Singular Value Decomposition)** achieved the best performance and was selected as the final recommendation model.
-
----
-
-# 📊 Model Evaluation
-
-Evaluation Metrics
+The recommendation models were evaluated using:
 
 - RMSE (Root Mean Squared Error)
 - MAE (Mean Absolute Error)
 
-The models were compared to identify the most accurate recommendation algorithm before deployment.
+The **SVD model** achieved the best overall performance and was selected for deployment.
 
 ---
 
-# 🖥️ Web Application
+# 🛠️ Technologies Used
 
-The trained model is integrated into a Flask web application that allows users to generate personalized movie recommendations.
+### Machine Learning
 
-### Pages
+- Python
+- Pandas
+- NumPy
+- Scikit-Learn
+- Surprise
+- Joblib
 
-- 🏠 Home
-- 🎬 Recommendations
-- ℹ️ About
+### Web Development
 
----
+- Flask
+- HTML5
+- CSS3
+- Bootstrap 5
+- JavaScript
 
-# 📸 Screenshots
+### External Services
 
-## Home Page
-
-> *(Add screenshot here)*
-
-```
-images/home.png
-```
-
----
-
-## Recommendation Page
-
-> *(Add screenshot here)*
-
-```
-images/recommendations.png
-```
+- TMDb API
 
 ---
 
-## About Page
-
-> *(Add screenshot here)*
-
-```
-images/about.png
-```
-
----
-
-# 📁 Project Structure
+# 📂 Project Structure
 
 ```text
-Movie-Recommendation-System/
+Movie_Recommendation_System/
 
-│
-├── app.py
-├── requirements.txt
-├── README.md
+│── app.py
+│── requirements.txt
+│── README.md
+│── .env
+
 │
 ├── models/
 │   ├── movie_recommender.pkl
 │   ├── movies.pkl
 │   └── ratings.pkl
-│
-├── notebooks/
-│   └── Movie_Recommendation_System.ipynb
 │
 ├── templates/
 │   ├── base.html
@@ -251,7 +171,10 @@ Movie-Recommendation-System/
 │   ├── js/
 │   └── images/
 │
-└── dataset/
+├── notebooks/
+│   └── Movie_Recommendation_System.ipynb
+│
+└── data/
     ├── movies.csv
     ├── ratings.csv
     ├── links.csv
@@ -262,45 +185,57 @@ Movie-Recommendation-System/
 
 # ⚙️ Installation
 
-Clone the repository
+## Clone the repository
 
 ```bash
-git clone https://github.com/yourusername/movie-recommendation-system.git
+git clone https://github.com/Asfand-Yar-ash/Movie_Recommendation_System.git
 ```
-
-Move into the project
 
 ```bash
-cd movie-recommendation-system
+cd Movie_Recommendation_System
 ```
 
-Create a virtual environment
+---
+
+## Create a virtual environment
+
+Windows
 
 ```bash
 python -m venv .venv
 ```
 
-Activate it
-
-Windows
+Activate
 
 ```bash
 .venv\Scripts\activate
 ```
 
-Install dependencies
+---
+
+## Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Run the Flask application
+---
+
+## Create a `.env` file
+
+```env
+TMDB_API_KEY=YOUR_API_KEY
+```
+
+---
+
+## Run the application
 
 ```bash
 python app.py
 ```
 
-Open your browser
+Open
 
 ```
 http://127.0.0.1:5000
@@ -308,93 +243,53 @@ http://127.0.0.1:5000
 
 ---
 
-# 🛠 Technologies Used
+# 📦 Requirements
 
-### Programming
-
-- Python
-
-### Machine Learning
-
-- Scikit-Learn
-- Surprise
-- Pandas
-- NumPy
-
-### Visualization
-
-- Matplotlib
-- Seaborn
-
-### Backend
-
-- Flask
-
-### Frontend
-
-- HTML5
-- CSS3
-- Bootstrap 5
-- JavaScript
-
-### Utilities
-
-- Joblib
+```text
+Flask==3.0.3
+pandas==2.2.2
+scikit-surprise==1.1.5
+joblib==1.4.2
+requests==2.32.3
+python-dotenv==1.2.2
+```
 
 ---
 
-# 🚀 Future Improvements
-
-Potential enhancements include:
+# 🎯 Future Improvements
 
 - Hybrid Recommendation System
-- Cold-Start User Strategy
-- Movie Search
-- Movie Details Page
+- Cold Start Recommendation
 - User Authentication
-- User Profiles
-- Watchlist
 - Favorite Movies
-- TMDb Integration for Posters & Descriptions
+- Watchlist
+- Search by Movie
+- Recommendation History
 - Docker Deployment
 - Cloud Deployment
-
----
-
-# 📚 What I Learned
-
-During this project, I gained practical experience in:
-
-- Recommendation Systems
-- Data Preprocessing
-- Feature Engineering
-- Collaborative Filtering
-- Matrix Factorization
-- Model Evaluation
-- Flask Development
-- Machine Learning Deployment
-- Git & GitHub
+- REST API
 
 ---
 
 # 🙏 Acknowledgements
 
-- MovieLens Dataset (GroupLens Research)
+- MovieLens Dataset by GroupLens Research
+- TMDb API
+- Flask
 - Scikit-Learn
 - Surprise Library
-- Flask Framework
 
 ---
 
-# 📄 License
+# 📜 License
 
-This project is developed for educational and internship purposes.
+This project is licensed under the MIT License.
 
 ---
 
 <div align="center">
 
-### ⭐ If you found this project interesting, consider giving it a star!
+**⭐ If you found this project useful, consider giving it a star! ⭐**
 
 Made with ❤️ using Python, Machine Learning, and Flask.
 
