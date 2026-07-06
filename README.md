@@ -152,14 +152,9 @@ Movie_Recommendation_System/
 │── app.py
 │── requirements.txt
 │── README.md
-│── .env
-
 │
 ├── models/
-│   ├── movie_recommender.pkl
-│   ├── movies.pkl
-│   └── ratings.pkl
-│
+│  
 ├── templates/
 │   ├── base.html
 │   ├── index.html
@@ -171,15 +166,6 @@ Movie_Recommendation_System/
 │   ├── js/
 │   └── images/
 │
-├── notebooks/
-│   └── Movie_Recommendation_System.ipynb
-│
-└── data/
-    ├── movies.csv
-    ├── ratings.csv
-    ├── links.csv
-    └── tags.csv
-```
 
 ---
 
