@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="new-user-section">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow text-primary">New User</p>
+      <h1>Discover movies based on your tastes</h1>
+      <p class="page-subtitle">Select your preferences and get a curated demo recommendation list.</p>
+    </div>
+  </div>
+
+  <div class="preference-panel">
+    <form method="post" class="preference-form">
+      <div class="form-group">
+        <label for="favorite_genre" class="form-label">Favorite Genre</label>
+        <select id="favorite_genre" name="favorite_genre" class="form-select">
+          <option value="">Any Genre</option>
+          {% for item in genres %}
+          <option value="{{ item }}">{{ item }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="favorite_era" class="form-label">Favorite Era</label>
+        <select id="favorite_era" name="favorite_era" class="form-select">
+          <option value="">Any Era</option>
+          <option value="80s">1980s</option>
+          <option value="90s">1990s</option>
+          <option value="2000s">2000s</option>
+          <option value="2010s">2010s</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="min_rating" class="form-label">Minimum Rating Preference</label>
+        <select id="min_rating" name="min_rating" class="form-select">
+          <option value="3.0">3.0+</option>
+          <option value="3.5">3.5+</option>
+          <option value="4.0">4.0+</option>
+          <option value="4.5">4.5+</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary mt-3">Find Recommendations</button>
+    </form>
+  </div>
+
+  {% if recommendations %}
+  <div class="recommendation-grid">
+    {% for movie in recommendations %}
+    <article class="movie-card" data-movie-id="{{ movie.movieId }}" data-rating="{{ movie.predicted_rating }}">
+      <div class="movie-card-image">
+        {% if movie.poster_path %}
+        <img src="https://image.tmdb.org/t/p/w300{{ movie.poster_path }}" alt="{{ movie.title }}" loading="lazy" />
+        {% else %}
+        <div class="movie-card-placeholder"><i class="bi bi-film"></i></div>
+        {% endif %}
+      </div>
+      <div class="movie-card-body">
+        <span class="movie-rank">#{{ loop.index }}</span>
+        <h3>{{ movie.title }}</h3>
+        <p>{{ movie.genres }}</p>
+        <div class="movie-card-footer">
+          <span class="rating">{{ movie.predicted_rating }}</span>
+        </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% endif %}
+</section>
+{% endblock %}

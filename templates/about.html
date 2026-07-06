@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="about-section">
+  <div class="page-header mb-4">
+    <div>
+      <p class="eyebrow text-primary">About the Project</p>
+      <h1>Movie Recommendation System</h1>
+      <p class="page-subtitle">A polished AI demo built for internship presentation with real MovieLens data and recommendation modeling.</p>
+    </div>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-card">
+      <h5>Project Overview</h5>
+      <p>This project demonstrates a trained MovieLens recommendation system with a clean interface for exploring results and movie details.</p>
+    </div>
+    <div class="about-card">
+      <h5>Dataset Information</h5>
+      <p>Using MovieLens Latest Small dataset: 9,742 movies, 610 users, and 100,836 ratings.</p>
+    </div>
+    <div class="about-card">
+      <h5>Algorithms Compared</h5>
+      <p>Model predictions are generated using Surprise SVD. Alternatives were evaluated in the machine learning workflow.</p>
+    </div>
+    <div class="about-card">
+      <h5>Machine Learning Workflow</h5>
+      <p>Data cleaning, training, evaluation, and model persistence were completed in the notebook before this demo app.</p>
+    </div>
+    <div class="about-card">
+      <h5>Evaluation Metrics</h5>
+      <p>Model quality was assessed using RMSE and MAE on held-out MovieLens validation data.</p>
+    </div>
+    <div class="about-card">
+      <h5>Tech Stack</h5>
+      <p>Python, Flask, Bootstrap, Pandas, Scikit-Learn, Surprise, TMDb API.</p>
+    </div>
+    <div class="about-card full-width">
+      <h5>Future Improvements</h5>
+      <p>Add personalized rating history, user-level session state, more advanced filtering, and richer movie detail interactions.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

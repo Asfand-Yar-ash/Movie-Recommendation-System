@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="hero-section">
+  <div class="hero-card">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow text-primary">Movie Recommendation System</p>
+        <h1>Find Movies<br><span>You'll Love</span></h1>
+        <p class="hero-description">Get personalized movie recommendations powered by AI using Collaborative Filtering.</p>
+
+        <form method="post" action="{{ url_for('recommendations') }}" class="hero-form">
+          <div class="hero-input-group">
+            <input type="number" id="user_id" name="user_id" class="hero-input" placeholder="Enter User ID, e.g. 25" required>
+            <button type="submit" class="hero-button">Get Recommendations</button>
+          </div>
+        </form>
+
+        <div class="quick-section">
+          <p class="quick-label">Or try these example users:</p>
+          <div class="quick-list">
+            {% for u in sample_users %}
+            <button type="button" class="quick-user" data-user="{{ u }}">{{ u }}</button>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-sidebar">
+        <div class="metric-grid">
+          <div class="metric-card">
+            <span class="metric-label">Movies</span>
+            <span class="metric-value">{{ movies_count }}</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Users</span>
+            <span class="metric-value">{{ users_count }}</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Ratings</span>
+            <span class="metric-value">{{ ratings_count }}</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Best Model</span>
+            <span class="metric-value small">{{ model_name }}</span>
+          </div>
+        </div>
+
+        <div class="how-card">
+          <div class="how-header">
+            <span class="how-title">How It Works</span>
+          </div>
+          <div class="how-steps">
+            <div class="how-step">
+              <span class="step-number">1</span>
+              <div>
+                <span class="step-title">Enter a valid User ID from the dataset</span>
+              </div>
+            </div>
+            <div class="how-step">
+              <span class="step-number">2</span>
+              <div>
+                <span class="step-title">Our SVD model predicts ratings for unseen movies</span>
+              </div>
+            </div>
+            <div class="how-step">
+              <span class="step-number">3</span>
+              <div>
+                <span class="step-title">Top movie recommendations appear instantly</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-panel">
+      <div class="feature-card feature-explain">
+        <div class="feature-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+        <div>
+          <h5>Why This Works</h5>
+          <p>Our model learns user patterns and suggests movies that match similar tastes across the MovieLens dataset.</p>
+        </div>
+      </div>
+      <div class="feature-card feature-list">
+        <div class="feature-row">
+          <div><i class="bi bi-arrow-right-circle-fill"></i></div>
+          <div>
+            <strong>Collaborative Filtering</strong>
+            <p>Recommends based on similar user preferences.</p>
+          </div>
+        </div>
+        <div class="feature-row">
+          <div><i class="bi bi-arrow-right-circle-fill"></i></div>
+          <div>
+            <strong>SVD Algorithm</strong>
+            <p>Matrix factorization from the Surprise library.</p>
+          </div>
+        </div>
+        <div class="feature-row">
+          <div><i class="bi bi-arrow-right-circle-fill"></i></div>
+          <div>
+            <strong>Personalized Results</strong>
+            <p>Recommendations tailored to each user ID.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

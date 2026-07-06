@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="discover-section">
+  <div class="page-header">
+    <div>
+      <p class="eyebrow text-primary">Movie Explorer</p>
+      <h1>Explore the MovieLens catalog</h1>
+      <p class="page-subtitle">Search, filter, and sort movies before opening details in the modal.</p>
+    </div>
+    <div class="discover-actions">
+      <form class="discover-form" method="get" action="{{ url_for('discover') }}">
+        <input type="search" name="query" value="{{ query }}" placeholder="Search by title" class="discover-search" />
+        <select name="genre" class="form-select form-select-sm discover-select">
+          <option value="">All Genres</option>
+          {% for item in genres %}
+          <option value="{{ item }}" {% if item == selected_genre %}selected{% endif %}>{{ item }}</option>
+          {% endfor %}
+        </select>
+        <select name="sort" class="form-select form-select-sm discover-select">
+          <option value="highest" {% if sort == 'highest' %}selected{% endif %}>Highest Rated</option>
+          <option value="newest" {% if sort == 'newest' %}selected{% endif %}>Newest</option>
+          <option value="alpha" {% if sort == 'alpha' %}selected{% endif %}>Alphabetical</option>
+        </select>
+        <button type="submit" class="btn btn-primary btn-sm">Apply</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="movie-grid">
+    {% for movie in movies %}
+    <article class="movie-card" data-movie-id="{{ movie.movieId }}" data-rating="N/A">
+      <div class="movie-card-image">
+        {% if movie.poster_path %}
+        <img src="https://image.tmdb.org/t/p/w300{{ movie.poster_path }}" alt="{{ movie.title }}" loading="lazy" />
+        {% else %}
+        <div class="movie-card-placeholder"><i class="bi bi-film"></i></div>
+        {% endif %}
+      </div>
+      <div class="movie-card-body">
+        <span class="movie-rank">#{{ movie.movieId }}</span>
+        <h3>{{ movie.title }}</h3>
+        <p>{{ movie.genres }}</p>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

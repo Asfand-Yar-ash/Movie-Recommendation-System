@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ title or 'CineMatch AI' }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="navbar navbar-expand-lg navbar-dark py-3 px-3 px-lg-5">
+        <a class="navbar-brand d-flex align-items-center" href="{{ url_for('home') }}">
+          <img src="{{ url_for('static', filename='images/logo.svg') }}" alt="CineMatch AI" height="32" class="me-2" />
+          <span class="brand-title">CineMatch AI</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#siteNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="siteNav">
+          <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('home') }}">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('recommendations') }}">Recommendations</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('new_user') }}">New User</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('discover') }}">Movie Explorer</a></li>
+            <li class="nav-item"><a class="nav-link" href="{{ url_for('about') }}">About</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <main class="site-main">
+      <div class="container-fluid px-3 px-lg-5">
+        {% block content %}{% endblock %}
+      </div>
+    </main>
+
+    <footer class="site-footer py-5 px-3 px-lg-5 text-white">
+      <div class="footer-grid">
+        <div>
+          <h6>CineMatch AI</h6>
+          <p class="footer-text">AI-powered movie recommendation system using Collaborative Filtering.</p>
+        </div>
+        <div>
+          <h6>Dataset</h6>
+          <p class="footer-text">MovieLens Latest Small<br />9,742 Movies · 610 Users · 100,836 Ratings</p>
+        </div>
+        <div>
+          <h6>Technology</h6>
+          <p class="footer-text">Python · Flask · Bootstrap · Scikit-learn · Surprise</p>
+        </div>
+        <div>
+          <h6>Contact</h6>
+          <p class="footer-text">Built for portfolio and internship presentation.</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© {{ 2026 }} CineMatch AI. All rights reserved.</span>
+      </div>
+    </footer>
+
+    <div class="modal fade" id="movieDetailsModal" tabindex="-1" aria-labelledby="movieDetailsLabel" aria-hidden="true">
+      <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content bg-dark text-white border-0 shadow-lg overflow-hidden">
+          <div class="modal-body p-0">
+            <div class="modal-poster" id="modalBackdrop"></div>
+            <div class="modal-details p-4">
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <div>
+                  <h2 id="modalTitle">Movie Title</h2>
+                  <p class="text-muted mb-1" id="modalGenres">Genres</p>
+                </div>
+                <button type="button" class="btn btn-outline-light btn-sm" data-bs-dismiss="modal">Close</button>
+              </div>
+              <div class="row gx-4">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                  <div class="modal-poster-card">
+                    <img id="modalPoster" src="" alt="Poster" />
+                  </div>
+                </div>
+                <div class="col-lg-8">
+                  <div class="modal-info mb-4">
+                    <div class="d-flex flex-wrap gap-3">
+                      <span class="badge bg-primary" id="modalRating">Rating</span>
+                      <span class="text-muted" id="modalRelease">Release</span>
+                      <span class="text-muted" id="modalRuntime">Runtime</span>
+                    </div>
+                  </div>
+                  <div>
+                    <h5>Overview</h5>
+                    <p id="modalOverview" class="modal-overview"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-VoPFNRH2o8kqU3zwtTPnu0XQF2E4uwURiM0ZK+eT8aI1E8FnDOJx4z3sKq+Y62nd" crossorigin="anonymous"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  </body>
+</html>

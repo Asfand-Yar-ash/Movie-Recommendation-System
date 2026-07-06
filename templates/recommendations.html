@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="recommendation-section">
+  <div class="recommendation-card">
+    <div class="recommendation-header">
+      <div>
+        <h1>Recommendations for User {{ user_id }}</h1>
+        <p class="recommendation-subtitle">Top 20 movies predicted by the recommendation model.</p>
+      </div>
+      <a href="{{ url_for('home') }}" class="btn btn-outline-primary">New search</a>
+    </div>
+
+    {% if error %}
+    <div class="alert alert-warning" role="alert">
+      {{ error }}
+    </div>
+    {% else %}
+    <div class="recommendation-grid">
+      {% for movie in recommendations %}
+      <article class="recommendation-card-item movie-card" data-movie-id="{{ movie.movieId }}" data-rating="{{ movie.predicted_rating }}">
+        <div class="movie-card-image">
+          {% if movie.poster_path %}
+          <img src="https://image.tmdb.org/t/p/w300{{ movie.poster_path }}" alt="{{ movie.title }}" loading="lazy" />
+          {% else %}
+          <div class="movie-card-placeholder"><i class="bi bi-film"></i></div>
+          {% endif %}
+        </div>
+        <div class="movie-card-body">
+          <span class="movie-rank">{{ loop.index }}</span>
+          <h3>{{ movie.title }}</h3>
+          <p>{{ movie.genres }}</p>
+          <div class="movie-card-footer">
+            <span class="rating">{{ movie.predicted_rating }}</span>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
